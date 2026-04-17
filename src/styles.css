@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0a1220;
+  color: #e6e6e6;
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+  gap: 16px;
+}
+
+.app header {
+  text-align: center;
+}
+
+.app header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: #c8aa6e;
+}
+
+.app header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #8aa0b8;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: #111a2c;
+  padding: 10px 14px;
+  border: 1px solid #1f2a44;
+  border-radius: 10px;
+}
+
+.toolbar .group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding-right: 10px;
+  border-right: 1px solid #1f2a44;
+}
+
+.toolbar .group:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.toolbar label {
+  font-size: 12px;
+  color: #8aa0b8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.toolbar button {
+  background: #1a2541;
+  color: #e6e6e6;
+  border: 1px solid #2b3a60;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.toolbar button:hover {
+  background: #243259;
+  border-color: #3d558a;
+}
+
+.toolbar button.active {
+  background: #c8aa6e;
+  color: #0a1220;
+  border-color: #c8aa6e;
+  font-weight: 600;
+}
+
+.toolbar input[type="range"] {
+  width: 110px;
+}
+
+.toolbar input[type="color"] {
+  width: 36px;
+  height: 32px;
+  border: 1px solid #2b3a60;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.swatches {
+  display: flex;
+  gap: 4px;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #1f2a44;
+  cursor: pointer;
+}
+
+.swatch.active {
+  border-color: #ffffff;
+  transform: scale(1.1);
+}
+
+.map-stage {
+  position: relative;
+  width: min(720px, 90vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1f2a44;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  background: #0d1726;
+  user-select: none;
+  touch-action: none;
+}
+
+.map-stage svg.map-base,
+.map-stage canvas.draw-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.map-stage canvas.draw-layer {
+  cursor: crosshair;
+}
+
+.map-stage canvas.draw-layer.eraser {
+  cursor: cell;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: #8aa0b8;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+footer {
+  font-size: 11px;
+  color: #5a6f8c;
+  margin-top: auto;
+  text-align: center;
+  max-width: 640px;
+}
